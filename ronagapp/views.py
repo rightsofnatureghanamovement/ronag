@@ -102,6 +102,11 @@ def article2(request):
     context = {"posts": posts}
     return render(request, 'article2.html', context)
 
+def article3(request):
+    context = {"posts": posts}
+    return render(request, 'article3.html', context)
+
+
 
 def news(request):
     return render(request, 'news.html', post)

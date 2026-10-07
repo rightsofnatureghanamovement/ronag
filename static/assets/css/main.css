@@ -270,7 +270,15 @@ em {
   font-style: normal;
   font-weight: bold;
   /* color: #202020; */
-  color: #F28123
+  color: #F28123;
+}
+
+.single-article-text em,
+.single-article-text i {
+  font-size: inherit;
+  font-style: italic;
+  font-weight: inherit;
+  color: inherit;
 }
 
 .read {

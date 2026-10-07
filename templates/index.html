@@ -90,30 +90,30 @@
 			<div class="poem-content">
 				<span class="poem-badge">RoNAG Youth Poetry</span>
 				<h3 class="poem-title">Our Beautiful Mother Earth</h3>
-				
+
 				<p class="poem-stanza">
 					Mother Earth, careless ones have marred your beauty -<br>
 					Trees no longer whisper secrets in our ears.<br>
 					Our rivers now serve hot bread <br>
 					As breakfast? Impossible!
 				</p>
-				
+
 				<p class="poem-stanza">
 					RONAG cries out, “Nature has rights.”<br>
 					Let the sea flow with goodness,<br>
 					Let fishes dance in joy and merriness,<br>
 					And the land shows forth her green costume.
 				</p>
-				
+
 				<p class="poem-stanza">
 					Ghana, arise! Know nature’s worth -<br>
 					for we are stewards of the Earth.<br>
 					The rights of nature call to us:<br>
 					Stop this wailing!
 				</p>
-				
+
 				<div class="poem-author">
-					By <span class="author-name">Eunice Gakpleazi</span> 
+					By <span class="author-name">Eunice Gakpleazi</span>
 					<span class="author-title">(Member, RoNAG Youth Wing)</span>
 				</div>
 			</div>
@@ -157,9 +157,7 @@
 		Real case studies demonstrate how the Rights of Nature can be monitored and enforced.
 		It serves as both a learning resource and a guide for transformative action. <br>
 
-		<div class="boxed-btn mt-4">
-			<a href="{% url 'ron' %}">Read More</a>
-		</div>
+		<a href="{% url 'ron' %}" class="boxed-btn mt-4">Read More</a>
 	</div>
 	<img loading='lazy' src="{% static 'assets/img/RONCOVER1.png' %}" alt="">
 
@@ -298,7 +296,8 @@
 		<div class="row">
 			<div class="col-lg-6 col-md-12">
 				<div class="abt-bg">
-					<a href="#" class="video-play-btn popup-youtube"><i class="fas fa-play"></i></a>
+					<a href="https://www.youtube.com/watch?v=D_IpdM_7xPI" class="video-play-btn popup-youtube"><i
+							class="fas fa-play"></i></a>
 				</div>
 			</div>
 			<div class="col-lg-6 col-md-12">
@@ -335,16 +334,14 @@
 						District. While basic water quality parameters appeared normal, laboratory analysis uncovered
 						dangerously high concentrations of arsenic, cadmium, chromium, and lead—far exceeding WHO safety
 						limits. </p>
-					<p>Key Findings:
-
-						Over 73% of groundwater samples were classified as unfit for drinking
-
-						Heavy metals pose serious cancer risks for both adults and children
-
-						Children are 3–4 times more vulnerable to non-carcinogenic effects than adults
-
-						Chromium presents a long-term ecological threat to soil and aquatic life
-					</p>
+					<p><strong>Key Findings:</strong></p>
+					<ul
+						style="list-style-type: disc; padding-left: 20px; margin-bottom: 15px; color: #051922; font-size: 15px; line-height: 1.8;">
+						<li>Over 73% of groundwater samples were classified as unfit for drinking</li>
+						<li>Heavy metals pose serious cancer risks for both adults and children</li>
+						<li>Children are 3–4 times more vulnerable to non-carcinogenic effects than adults</li>
+						<li>Chromium presents a long-term ecological threat to soil and aquatic life</li>
+					</ul>
 					<p>The study concludes that illegal mining (galamsey) is the primary source of this contamination,
 						creating an urgent public health crisis. RoNAG is using these findings to advocate for legal
 						recognition of nature's rights and immediate remediation measures.</p>
@@ -388,7 +385,7 @@
 					<a target="_blank" href="{{online.url}}">
 						<div class="latest-news-bg news-bg-1">
 							<img style="height: 100%; width: 100%; object-position: center; object-fit: cover;"
-								src={{online.image}} alt="">
+								src="{% if online.image %}{{ online.image.url }}{% endif %}" alt="{{ online.title }}">
 						</div>
 					</a>
 					<div class="news-text-box">
@@ -426,7 +423,7 @@
 					<a href="{% url 'singleNews' post.id %}">
 						<div class="latest-news-bg news-bg-1">
 							<img style="height: 100%; width: 100%; object-position: center; object-fit: cover;"
-								src={{post.image1}} alt="">
+								src="{% if post.image1 %}{{ post.image1.url }}{% endif %}" alt="{{ post.title }}">
 						</div>
 					</a>
 					<div class="news-text-box">
@@ -446,6 +443,31 @@
 				</div>
 			</div>
 			{% endfor %}
+
+			<div class="col-lg-4 col-md-6">
+				<div class="single-latest-news">
+					<a href="{% url 'article3' %}">
+						<div class="latest-news-bg news-bg-1">
+							<img style="height: 100%; width: 100%; object-position: center; object-fit: cover;"
+								src="{% static 'assets/img/news/ronagpic.jpg' %}" alt="">
+						</div>
+					</a>
+					<div class="news-text-box">
+						<h3><a href="{% url 'article3' %}">RoNAG Research Produces First Published Study</a></h3>
+						<p class="blog-meta">
+							<span class="author"><i class="fas fa-user"></i> Dickson Adom, et al.</span>
+							<span class="date"><i class="fas fa-calendar"></i>July 2026</span>
+						</p>
+						<p class="excerpt">
+							Two-year socio-legal research supported by Gower Street, UK, examines how Ghana’s legal
+							system can better recognize and protect the Rights of Nature...
+						</p>
+						<a href="{% url 'article3' %}" class="read-more-btn">read more <i
+								class="fas fa-angle-right"></i></a>
+					</div>
+				</div>
+
+			</div>
 
 			<div class="col-lg-4 col-md-6">
 				<div class="single-latest-news">
@@ -513,43 +535,37 @@
 					<p>Spread the Word: Download & Share Our Flyers
 					</p>
 
-					
+
 				</div>
 			</div>
 		</div>
 
-		<div
-            style="
+		<div style="
 			text-align:center;
-              {% comment %} width: 100vw; {% endcomment %}
+               width: 100vw; 
               display: flex;
-              {% comment %} gap: 2em; {% endcomment %}
+               gap: 2em; 
               flex-wrap: wrap;
               justify-content: center;
               align-items: center;
-            "
-          >
-            <img
-              style=""
-              src="{% static 'assets/img/company-logos/RADAR.jpg' %}"
-              alt=""
-            />
-            <p style="font-size: large; font-weight: bold">
-              Our official Media partner
-            </p>
-          </div>
+            ">
+			<img style="" src="{% static 'assets/img/company-logos/RADAR.jpg' %}" alt="" />
+			<p style="font-size: large; font-weight: bold">
+				Our official Media partner
+			</p>
+		</div>
 
 
 
-		<div style="align-items:center; text-align: center; display:flex; justify-content:center; align-items: center;">
-			<a href="{% static 'assets/img/flyers/cocoa_innovation.jpeg' %}" download="ronag1.png">
+		<div style="text-align: center; display: flex; justify-content: center; align-items: center;">
+			<a href="{% static 'assets/img/flyers/cocoa_innovation.jpeg' %}" download="cocoa_innovation.jpeg">
 				<img style="max-width:80vw; padding-bottom: 10vh;"
 					src="{% static 'assets/img/flyers/cocoa_innovation.jpeg' %}" alt="">
 			</a>
 		</div>
 
-		<div style="align-items:center; text-align: center; display:flex; justify-content:center; align-items: center;">
-			<a href="{% static 'assets/img/flyers/BOSOMTWE FINAL.jpg' %}" download="ronag1.png">
+		<div style="text-align: center; display: flex; justify-content: center; align-items: center;">
+			<a href="{% static 'assets/img/flyers/BOSOMTWE FINAL.jpg' %}" download="BOSOMTWE_FINAL.jpg">
 				<img style="max-width:80vw; padding-bottom: 10vh;"
 					src="{% static 'assets/img/flyers/BOSOMTWE FINAL.jpg' %}" alt="">
 			</a>
@@ -557,7 +573,7 @@
 
 		<div style="display:flex; flex-wrap:wrap; justify-content:center; gap: 1em;">
 			<div>
-				<a href="{% static 'assets/img/flyers/summit.jpg' %}" download="ronag4.png">
+				<a href="{% static 'assets/img/flyers/summit.jpg' %}" download="summit.jpg">
 					<img style="max-width:350px;" src="{% static 'assets/img/flyers/summit.jpg' %}" alt="">
 				</a>
 			</div>

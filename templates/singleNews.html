@@ -2,9 +2,7 @@
 {% load static %}
 {% block content %}
 	<!-- breadcrumb-section -->
-	{% if post.image1 %}
-		<div style="background-image: url('{{ post.image1.url }}'), url('{% static 'media/posts/{{post.image1.url}}.jpg' %}');" class="breadcrumb-section breadcrumb-bg">
-	{% endif %}
+	<div {% if post.image1 %}style="background-image: url('{{ post.image1.url }}');"{% endif %} class="breadcrumb-section breadcrumb-bg">
 		<div class="container">
 			<div class="row">
 				<div class="col-lg-8 offset-lg-2 text-center">
@@ -90,7 +88,7 @@
 										<img loading='lazy' src="{% static 'assets/img/avaters/avatar1.png'%}" alt="">
 									</div>
 									<div class="comment-text-body">
-										<h4>Jenny Joe <span class="comment-date">Aprl 26, 2020</span> <a href="#">reply</a></h4>
+										<h4>Jenny Joe <span class="comment-date">April 26, 2020</span> <a href="#">reply</a></h4>
 										<p>Nunc risus ex, tempus quis purus ac, tempor consequat ex. Vivamus sem magna, maximus at est id, maximus aliquet nunc. Suspendisse lacinia velit a eros porttitor, in interdum ante faucibus Suspendisse lacinia velit a eros porttitor, in interdum ante faucibus.</p>
 									</div>
 									<div class="single-comment-body child">
@@ -98,7 +96,7 @@
 											<img loading='lazy' src="{% static 'assets/img/avaters/avatar3.png'%}" alt="">
 										</div>
 										<div class="comment-text-body">
-											<h4>Simon Soe <span class="comment-date">Aprl 27, 2020</span> <a href="#">reply</a></h4>
+											<h4>Simon Soe <span class="comment-date">April 27, 2020</span> <a href="#">reply</a></h4>
 											<p>Nunc risus ex, tempus quis purus ac, tempor consequat ex. Vivamus sem magna, maximus at est id, maximus aliquet nunc. Suspendisse lacinia velit a eros porttitor, in interdum ante faucibus.</p>
 										</div>
 									</div>
@@ -117,7 +115,7 @@
 
 						<div class="comment-template">
 							<h4>Leave a comment</h4>
-							<p>If you have a comment dont feel hesitate to send us your opinion.</p>
+							<p>If you have a comment, don't hesitate to send us your thoughts.</p>
 							<form action="{% url 'index' %}">
 								<p>
 									<input type="text" placeholder="Your Name">
@@ -139,6 +137,7 @@
 								{% for poster in posts %}
 								<li><a href="{% url 'singleNews' poster.id %}">{{poster.title}}</a></li>
 								{% endfor %}
+								<li><a href="{% url 'article3' %}">RoNAG Research Produces First Published Study</a></li>
 								<li><a href="{% url 'article2' %}">The Unwilling Ghana</a></li>
 								<li><a href="{% url 'article' %}">Stop the impending Ecocide against nature</a></li>
 							</ul>

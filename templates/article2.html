@@ -8,9 +8,8 @@
 			<div class="row">
 				<div class="col-lg-8 offset-lg-2 text-center">
 					<div class="breadcrumb-text">
-						<p>THE UNWILLING GHANA?</p>
-						{% comment %} <h1>Single Article</h1> {% endcomment %}
-						<h1>{{post.title}}</h1>
+						<p>Read the Details</p>
+						<h1>The Unwilling Ghana?</h1>
 					</div>
 				</div>
 			</div>
@@ -153,6 +152,7 @@
 						<div class="recent-posts">
 							<h4>Recent Posts</h4>
 							<ul>
+								<li><a href="{% url 'article3' %}">RoNAG Research Produces First Published Study</a></li>
 								<li><a href="{% url 'article2' %}">The Unwilling Ghana</a></li>
 								<li><a href="{% url 'article' %}">Stop the impending Ecocide against nature</a></li>
 								{% for poster in posts %}
