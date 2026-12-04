@@ -119,6 +119,10 @@
 			</div>
 		</div>
 
+		<div style="text-align: center; margin-top: 30px;">
+			<a href="{% url 'poems' %}" class="boxed-btn">See More</a>
+		</div>
+
 	</div>
 
 </div>
@@ -144,10 +148,15 @@
 </div>
 <br>
 
+<br>
+<div style="text-align:  center; margin-bottom: -70px; ">
+	<em style="font-size: 50px">Our books</em><br><br>
+</div>
+
 
 <div class="why-info">
 	<div>
-		<em style="font-size: 30px">Our book: Rights of Nature</em><br><br>
+		<em style="font-size: 30px">Rights of Nature</em><br><br>
 		<em>T</em>his book explores the meaning and foundations of the Rights of Nature within historical, cultural,
 		ethical, ecological, and legal contexts.
 		It connects international legal frameworks with scientific research and justice-centered perspectives.
@@ -162,6 +171,23 @@
 	<img loading='lazy' src="{% static 'assets/img/RONCOVER1.png' %}" alt="">
 
 </div>
+
+<div class="why-info" style="margin-top: -50px">
+	<div>
+		<em style="font-size: 30px">Ghanaian ancestral stories for Nature-based education</em><br><br>
+		<em>T</em>his book is a practical educational resource designed to help children develop learner
+		agency and action for climate resilience and biodiversity conservation. It can be used both in
+		classrooms and outdoor learning environments, encouraging students to actively engage with environmental
+		issues through learning and participation. The book also supports community engagement and citizen science
+		initiatives, helping young learners connect their knowledge with real-world environmental action.<br>
+
+		<a href="{% url 'nbe' %}" class="boxed-btn mt-4">Read More</a>
+	</div>
+	<img loading='lazy' src="{% static 'assets/img/NBEnFACILITATORCOVER.png' %}" alt="">
+
+</div>
+
+
 
 <div class="what-we-do">
 	<div class="title">

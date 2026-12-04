@@ -1,0 +1,184 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg-membership">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 offset-lg-2 text-center">
+				<div class="breadcrumb-text">
+					<p>Rights of Nature Ghana Movement</p>
+					<h1>Nature-Based Education</h1>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<br><br>
+
+
+
+
+<style>
+	.nbe-cards-container {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: stretch;
+		gap: 24px;
+		max-width: 960px;
+		margin: 0 auto 40px auto;
+		padding: 0 15px;
+		flex-wrap: wrap;
+	}
+
+	.nbe-card {
+		flex: 1 1 300px;
+		max-width: 440px;
+		min-height: 360px;
+		border-radius: 12px;
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		position: relative;
+		overflow: hidden;
+		cursor: pointer;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+		transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+		border: 3px solid transparent;
+		display: flex;
+		align-items: flex-end;
+	}
+
+	.nbe-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+	}
+
+	.nbe-card.active {
+		border-color: #F28123;
+		box-shadow: 0 14px 32px rgba(242, 129, 35, 0.35);
+	}
+
+	.nbe-card-overlay {
+		width: 100%;
+		padding: 24px 20px 20px;
+		background: linear-gradient(to top, rgba(5, 25, 34, 0.88), rgba(5, 25, 34, 0.45), transparent);
+		color: #ffffff;
+	}
+
+	.nbe-card-overlay h3 {
+		color: #ffffff;
+		margin: 0 0 6px 0;
+		font-size: 22px;
+		font-weight: 700;
+	}
+
+	.nbe-card-overlay p {
+		color: #e2e8f0;
+		margin: 0;
+		font-size: 14px;
+	}
+
+	.doc-section {
+		display: none;
+		max-width: 1140px;
+		margin: 0 auto 50px auto;
+		padding: 0 15px;
+	}
+</style>
+
+<div class="nbe-cards-container">
+	<div id="card-nbe" class="nbe-card" role="button" tabindex="0"
+		style="background-image: url(&quot;{% static 'assets/img/NBECOVER.png' %}&quot;);"
+		onclick="showSection('nbe')">
+		<div class="nbe-card-overlay">
+			<h3>Nature-Based Education</h3>
+			<p>Click to view &amp; download the NBE guide</p>
+		</div>
+	</div>
+
+	<div id="card-teaching-guide" class="nbe-card" role="button" tabindex="0"
+		style="background-image: url(&quot;{% static 'assets/img/FACILITATORCOVER.png' %}&quot;);"
+		onclick="showSection('teaching-guide')">
+		<div class="nbe-card-overlay">
+			<h3>Teaching Guide</h3>
+			<p>Click to view &amp; download the Facilitator's guide</p>
+		</div>
+	</div>
+</div>
+
+<!------------------ NBE---------------- -->
+<div id="nbe-section" class="doc-section">
+	<iframe src="https://drive.google.com/file/d/1pBf90VJ-IEk5AX4gJ4lujSjxf9fdriQP/preview"
+		style="width:100%; height:100vh;">
+	</iframe>
+	<br>
+	<br>
+
+	<div style="align-items:center; text-align: center;">
+		<a href="https://drive.google.com/uc?export=download&id=1pBf90VJ-IEk5AX4gJ4lujSjxf9fdriQP" download
+			style="display:inline-block; padding:10px 20px; background:#007BFF; color:white; border-radius:5px; text-decoration:none;">
+			Download PDF
+		</a>
+	</div>
+</div>
+
+<!------------------------------ Teaching Guide------------------------ -->
+<div id="teaching-guide-section" class="doc-section">
+	<iframe src="https://drive.google.com/file/d/1Iif59O9MmEyKW81IxVrYzdOV3g5nRRoV/preview"
+		style="width:100%; height:100vh;">
+	</iframe>
+	<br>
+	<br>
+
+	<div style="align-items:center; text-align: center;">
+		<a href="https://drive.google.com/uc?export=download&id=1Iif59O9MmEyKW81IxVrYzdOV3g5nRRoV" download
+			style="display:inline-block; padding:10px 20px; background:#007BFF; color:white; border-radius:5px; text-decoration:none;">
+			Download PDF
+		</a>
+	</div>
+</div>
+
+<script>
+	function showSection(section) {
+		const nbeSection = document.getElementById('nbe-section');
+		const teachingSection = document.getElementById('teaching-guide-section');
+		const nbeCard = document.getElementById('card-nbe');
+		const teachingCard = document.getElementById('card-teaching-guide');
+
+		if (section === 'nbe') {
+			nbeSection.style.display = 'block';
+			teachingSection.style.display = 'none';
+			nbeCard.classList.add('active');
+			teachingCard.classList.remove('active');
+			nbeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		} else if (section === 'teaching-guide') {
+			nbeSection.style.display = 'none';
+			teachingSection.style.display = 'block';
+			nbeCard.classList.remove('active');
+			teachingCard.classList.add('active');
+			teachingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+	}
+
+	document.getElementById('card-nbe').addEventListener('keydown', function (e) {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			showSection('nbe');
+		}
+	});
+
+	document.getElementById('card-teaching-guide').addEventListener('keydown', function (e) {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			showSection('teaching-guide');
+		}
+	});
+</script>
+
+
+
+
+{% endblock content %}

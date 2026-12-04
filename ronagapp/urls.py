@@ -17,6 +17,7 @@ urlpatterns = [
     path("membership", views.membership, name="membership"),
     path("cce", views.cce, name="cce"),
     path("ron", views.ron, name="ron"),
+    path("nbe", views.nbe, name="nbe"),
     path("water_analysis", views.water_analysis, name="water_analysis"),
     path("donate", views.donate, name="donate"),
     path("success", views.success, name="success"),
@@ -25,4 +26,5 @@ urlpatterns = [
     path("reports", views.reports, name="reports"),
     path("singleNews/<int:post_id>", views.singleNews, name="singleNews"),
     path("youth-wing", views.youth_wing, name="youth-wing"),
+    path("poems", views.poems, name="poems"),
 ]

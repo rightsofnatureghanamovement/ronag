@@ -41,6 +41,10 @@ def ron(request):
 
     return render(request, 'ron.html')
 
+def nbe(request):
+
+    return render(request, 'nbe.html')
+
 def water_analysis(request):
 
     return render(request, 'water_analysis.html')
@@ -135,3 +139,6 @@ def reports(request):
     report_list = Report.objects.all().order_by('-date_uploaded')
     context = {"reports": report_list}
     return render(request, 'reports.html', context)
+
+def poems(request):
+    return render(request, 'poems.html')
