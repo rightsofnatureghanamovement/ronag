@@ -107,6 +107,33 @@
 			<p>Click to view &amp; download the Facilitator's guide</p>
 		</div>
 	</div>
+
+	<div id="card-learning-p1-3" class="nbe-card" role="button" tabindex="0"
+		style="background-image: url(&quot;{% static 'assets/img/P1-3.png' %}&quot;);"
+		onclick="showSection('learning-p1-3')">
+		<div class="nbe-card-overlay">
+			<h3>Learning resources for P1-3</h3>
+			<p>Click to view &amp; download Learning resources for P1-3</p>
+		</div>
+	</div>
+
+	<div id="card-learning-p4-6" class="nbe-card" role="button" tabindex="0"
+		style="background-image: url(&quot;{% static 'assets/img/P4-6.png' %}&quot;);"
+		onclick="showSection('learning-p4-6')">
+		<div class="nbe-card-overlay">
+			<h3>Learning resources for P4-6</h3>
+			<p>Click to view &amp; download Learning resources for P4-6</p>
+		</div>
+	</div>
+
+	<div id="card-learning-jhs" class="nbe-card" role="button" tabindex="0"
+		style="background-image: url(&quot;{% static 'assets/img/JHS.png' %}&quot;);"
+		onclick="showSection('learning-jhs')">
+		<div class="nbe-card-overlay">
+			<h3>Learning resources for JHS students</h3>
+			<p>Click to view &amp; download Learning resources for JHS</p>
+		</div>
+	</div>
 </div>
 
 <!------------------ NBE---------------- -->
@@ -141,25 +168,135 @@
 	</div>
 </div>
 
+
+<!------------------------------ Learning P1-3 ------------------------ -->
+<div id="learning-p1-3-section" class="doc-section">
+	<iframe src="https://drive.google.com/file/d/1_DIF8lcGj1XJN98_ng1mU0Xdtl4fvU_D/preview"
+		style="width:100%; height:100vh;">
+	</iframe>
+	<br>
+	<br>
+
+	<div style="align-items:center; text-align: center;">
+		<a href="https://drive.google.com/uc?export=download&id=1_DIF8lcGj1XJN98_ng1mU0Xdtl4fvU_D" download
+			style="display:inline-block; padding:10px 20px; background:#007BFF; color:white; border-radius:5px; text-decoration:none;">
+			Download PDF
+		</a>
+	</div>
+</div>
+
+
+<!------------------------------ Learning P4-6 ------------------------ -->
+<div id="learning-p4-6-section" class="doc-section">
+	<iframe src="https://drive.google.com/file/d/1B7O-lnFlZTnbYAC3gWNsf5PcwIIxQLF-/preview"
+		style="width:100%; height:100vh;">
+	</iframe>
+	<br>
+	<br>
+
+	<div style="align-items:center; text-align: center;">
+		<a href="https://drive.google.com/uc?export=download&id=1B7O-lnFlZTnbYAC3gWNsf5PcwIIxQLF-" download
+			style="display:inline-block; padding:10px 20px; background:#007BFF; color:white; border-radius:5px; text-decoration:none;">
+			Download PDF
+		</a>
+	</div>
+</div>
+
+
+<!------------------------------ Learning JHS ------------------------ -->
+<div id="learning-jhs-section" class="doc-section">
+	<iframe src="https://drive.google.com/file/d/1SKpqu4_UQeIJgEZlqIgSudusXTXch6RW/preview"
+		style="width:100%; height:100vh;">
+	</iframe>
+	<br>
+	<br>
+
+	<div style="align-items:center; text-align: center;">
+		<a href="https://drive.google.com/uc?export=download&id=1SKpqu4_UQeIJgEZlqIgSudusXTXch6RW" download
+			style="display:inline-block; padding:10px 20px; background:#007BFF; color:white; border-radius:5px; text-decoration:none;">
+			Download PDF
+		</a>
+	</div>
+</div>
+
+
+
 <script>
 	function showSection(section) {
 		const nbeSection = document.getElementById('nbe-section');
 		const teachingSection = document.getElementById('teaching-guide-section');
+		const learningP1P3Section = document.getElementById('learning-p1-3-section');
+		const learningP4P6Section = document.getElementById('learning-p4-6-section');
+		const learningJHSSection = document.getElementById('learning-jhs-section');
 		const nbeCard = document.getElementById('card-nbe');
 		const teachingCard = document.getElementById('card-teaching-guide');
+		const learningP1P3Card = document.getElementById('card-learning-p1-3');
+		const learningP4P6Card = document.getElementById('card-learning-p4-6');
+		const learningJHSCard = document.getElementById('card-learning-jhs');
 
 		if (section === 'nbe') {
 			nbeSection.style.display = 'block';
 			teachingSection.style.display = 'none';
+			learningP1P3Section.style.display = 'none';
+			learningP4P6Section.style.display = 'none';
+			learningP4P6Card.classList.remove('active');
+			learningJHSSection.style.display = 'none';
+			learningJHSCard.classList.remove('active');
 			nbeCard.classList.add('active');
 			teachingCard.classList.remove('active');
+			learningP1P3Card.classList.remove('active');
 			nbeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		} else if (section === 'teaching-guide') {
 			nbeSection.style.display = 'none';
+			teachingSection.style.display = 'none';
 			teachingSection.style.display = 'block';
+			learningP4P6Section.style.display = 'none';
+			learningP4P6Card.classList.remove('active');
+			learningJHSSection.style.display = 'none';
+			learningJHSCard.classList.remove('active');
 			nbeCard.classList.remove('active');
+			learningP1P3Card.classList.remove('active');
 			teachingCard.classList.add('active');
 			teachingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+		else if (section === 'learning-p1-3') {
+			nbeSection.style.display = 'none';
+			teachingSection.style.display = 'none';
+			learningP1P3Section.style.display = 'block';
+			learningP4P6Section.style.display = 'none';
+			learningJHSSection.style.display = 'none';
+			learningJHSCard.classList.remove('active');
+			learningP4P6Card.classList.remove('active');
+			nbeCard.classList.remove('active');
+			teachingCard.classList.remove('active');
+			learningP1P3Card.classList.add('active');
+			learningP1P3Section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+		else if (section === 'learning-p4-6') {
+			nbeSection.style.display = 'none';
+			teachingSection.style.display = 'none';
+			learningP1P3Section.style.display = 'none';
+			learningP4P6Section.style.display = 'block';
+			learningJHSSection.style.display = 'none';
+			learningJHSCard.classList.remove('active');
+			nbeCard.classList.remove('active');
+			teachingCard.classList.remove('active');
+			learningP1P3Card.classList.remove('active');
+			learningP4P6Card.classList.add('active');
+			learningP4P6Section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+		else if (section === 'learning-jhs') {
+			nbeSection.style.display = 'none';
+			teachingSection.style.display = 'none';
+			learningP1P3Section.style.display = 'none';
+			learningP4P6Section.style.display = 'none';
+			learningJHSSection.style.display = 'block';
+			nbeCard.classList.remove('active');
+			teachingCard.classList.remove('active');
+			learningP1P3Card.classList.remove('active');
+			learningP4P6Card.classList.remove('active');
+			learningJHSCard.classList.add('active');
+			learningJHSSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		}
 	}
 
@@ -174,6 +311,13 @@
 		if (e.key === 'Enter' || e.key === ' ') {
 			e.preventDefault();
 			showSection('teaching-guide');
+		}
+	});
+
+	document.getElementById('card-learning-p1-3').addEventListener('keydown', function (e) {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			showSection('learning-p1-3');
 		}
 	});
 </script>
